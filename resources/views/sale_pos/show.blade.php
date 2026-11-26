@@ -8,7 +8,8 @@
 <div class="modal-body">
     <div class="row">
       <div class="col-xs-12">
-          <p class="pull-right"><b>@lang('messages.date'):</b> {{ @format_date($sell->transaction_date) }}</p>
+          <p class="pull-right"><b>@lang('messages.date'):</b> {{ date("F jS, Y", strtotime($sell->transaction_date)) }}</p>
+{{--        <p>{{ @format_date($sell->transaction_date) }}</p>--}}
       </div>
     </div>
     <div class="row">

@@ -193,9 +193,9 @@
 		@endif
 	@endif
 	@if(!empty($is_direct_sell))
-  		<br>
-  		<textarea class="form-control" name="products[{{$row_count}}][sell_line_note]" rows="2">{{$sell_line_note}}</textarea>
-  		<p class="help-block"><small>@lang('lang_v1.sell_line_description_help')</small></p>
+{{--  		<br>--}}
+  		<textarea class="form-control" name="products[{{$row_count}}][sell_line_note]" rows="1">{{$sell_line_note}}</textarea>
+  		<p class="help-block"><small>@lang('lang_v1.sell_line_description_help') </small></p>
 	@endif
 	</td>
 

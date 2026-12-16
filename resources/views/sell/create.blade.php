@@ -18,6 +18,7 @@
 
 @section('css')
 @include('sell.partials.direct_sell_table_styles')
+<link rel="stylesheet" href="{{ asset('css/sell-responsive.css?v=' . $asset_v) }}">
 @stop
 
 @section('content')
@@ -26,7 +27,7 @@
     <h1 class="tw-text-xl md:tw-text-3xl tw-font-bold tw-text-black">{{$title}}</h1>
 </section>
 <!-- Main content -->
-<section class="content no-print">
+<section class="content no-print sell-create-responsive">
 <input type="hidden" id="amount_rounding_method" value="{{$pos_settings['amount_rounding_method'] ?? ''}}">
 @if(!empty($pos_settings['allow_overselling']))
 	<input type="hidden" id="is_overselling_allowed">
@@ -35,7 +36,7 @@
     <input type="hidden" id="reward_point_enabled">
 @endif
 @if(count($business_locations) > 0)
-<div class="row">
+<div class="row sell-location-row">
 	<div class="col-sm-3">
 		<div class="form-group">
 			<div class="input-group">
@@ -65,7 +66,7 @@
 	 @endif
 	<div class="row">
 		<div class="col-md-12 col-sm-12">
-			@component('components.widget', ['class' => 'box-solid'])
+			@component('components.widget', ['class' => 'box-solid sell-fields-box sell-header-box'])
 				{!! Form::hidden('location_id', !empty($default_location) ? $default_location->id : null , ['id' => 'location_id', 'data-receipt_printer_type' => !empty($default_location->receipt_printer_type) ? $default_location->receipt_printer_type : 'browser', 'data-default_payment_accounts' => !empty($default_location) ? $default_location->default_payment_accounts : '']); !!}
 
 				@if(!empty($price_groups))
@@ -357,7 +358,7 @@
 		        @endif
 			@endcomponent
 
-			@component('components.widget', ['class' => 'box-solid'])
+			@component('components.widget', ['class' => 'box-solid sell-products-box'])
 
 
 				<div class="row col-sm-12"
@@ -373,7 +374,7 @@
 							$hide_tax = 'hide';
 						}
 					@endphp
-					<div class="table-responsive">
+					<div class="table-responsive sell-product-table-wrap">
 					<table class="table table-condensed table-bordered table-striped table-responsive direct-sell-product-table" id="pos_table">
 						<thead>
 							<tr>
@@ -429,7 +430,7 @@
 					</table>
 					</div>
 				</div>
-				<div class="col-sm-10 col-sm-offset-1">
+				<div class="col-sm-10 col-sm-offset-1 sell-search-col">
 					<div class="form-group">
 						<div class="input-group">
 							<div class="input-group-btn">
@@ -446,7 +447,7 @@
 					</div>
 				</div>
 			@endcomponent
-			@component('components.widget', ['class' => 'box-solid'])
+			@component('components.widget', ['class' => 'box-solid sell-fields-box'])
 				<div class="col-md-4  @if($sale_type == 'sales_order') hide @endif">
 			        <div class="form-group">
 			            {!! Form::label('discount_type', __('sale.discount_type') . ':*' ) !!}
@@ -540,7 +541,7 @@
 				<input type="hidden" name="is_direct_sale" value="1">
 				<input type="hidden" name="is_serial_no" value="1">
 			@endcomponent
-			@component('components.widget', ['class' => 'box-solid'])
+			@component('components.widget', ['class' => 'box-solid sell-fields-box'])
 			<div class="col-md-4">
 				<div class="form-group">
 		            {!! Form::label('shipping_details', __('sale.shipping_details')) !!}
@@ -738,7 +739,7 @@
 					</tbody>
 				</table>
 			</div>
-		    <div class="col-md-4 col-md-offset-8">
+		    <div class="col-md-4 col-md-offset-8 sell-total-col">
 		    	@if(!empty($pos_settings['amount_rounding_method']) && $pos_settings['amount_rounding_method'] > 0)
 		    	<small id="round_off"><br>(@lang('lang_v1.round_off'): <span id="round_off_text">0</span>)</small>
 				<br/>
@@ -754,7 +755,7 @@
 		</div>
 	</div>
 	@if(!empty($common_settings['is_enabled_export']) && $sale_type != 'sales_order')
-		@component('components.widget', ['class' => 'box-solid', 'title' => __('lang_v1.export')])
+		@component('components.widget', ['class' => 'box-solid sell-fields-box', 'title' => __('lang_v1.export')])
 			<div class="col-md-12 mb-12">
                 <div class="form-check">
                     <input type="checkbox" name="is_export" class="form-check-input" id="is_export" @if(!empty($walk_in_customer['is_export'])) checked @endif>
@@ -886,7 +887,7 @@
 		@endcan
 	@endif
 
-	<div class="row">
+	<div class="row sell-submit-bar">
 		{!! Form::hidden('is_save_and_print', 0, ['id' => 'is_save_and_print']); !!}
 		<div class="col-sm-12 text-center tw-mt-4">
 			<button type="button" id="submit-sell" class="tw-dw-btn tw-dw-btn-primary tw-dw-btn-lg tw-text-white">@lang('messages.save')</button>
@@ -1004,5 +1005,56 @@
 			}
 
     	});
+    </script>
+    <script type="text/javascript">
+    	/* Responsive product table (layout only - see public/css/sell-responsive.css).
+    	   1. Copies each <th> label onto the matching <td> as data-label (shown in card mode).
+    	   2. Switches the table to card mode (.dst-cards) when its container is narrower
+    	      than the sum of the visible column widths defined in sell-responsive.css. */
+    	(function () {
+    		var table = document.getElementById('pos_table');
+    		var wrap = table ? table.closest('.sell-product-table-wrap') : null;
+    		if (!table || !wrap) return;
+    		var tbody = table.tBodies[0];
+    		var ths = Array.prototype.slice.call(table.tHead.rows[0].cells);
+    		var labels = ths.map(function (th) { return (th.textContent || '').trim(); });
+
+    		function labelRow(tr) {
+    			var tds = tr.children;
+    			if (tds.length !== labels.length) return; // unexpected structure: leave as is
+    			for (var i = 0; i < tds.length; i++) {
+    				if (labels[i] && !tds[i].hasAttribute('data-label')) {
+    					tds[i].setAttribute('data-label', labels[i]);
+    				}
+    			}
+    		}
+    		Array.prototype.forEach.call(tbody.rows, labelRow);
+    		new MutationObserver(function (mutations) {
+    			mutations.forEach(function (m) {
+    				Array.prototype.forEach.call(m.addedNodes, function (n) {
+    					if (n.nodeType === 1 && n.tagName === 'TR') labelRow(n);
+    				});
+    			});
+    		}).observe(tbody, { childList: true });
+
+    		var wrapStyle = getComputedStyle(wrap);
+    		function cssPx(name) { return parseFloat(wrapStyle.getPropertyValue(name)) || 0; }
+    		var required = cssPx('--dst-w-product-min');
+    		ths.forEach(function (th) {
+    			if (th.classList.contains('hide') || th.classList.contains('dst-col-product')) return;
+    			var m = th.className.match(/dst-col-([a-z-]+)/);
+    			if (m) required += cssPx('--dst-w-' + m[1]);
+    		});
+
+    		function updateMode() {
+    			wrap.classList.toggle('dst-cards', wrap.clientWidth < required);
+    		}
+    		updateMode();
+    		if (window.ResizeObserver) {
+    			new ResizeObserver(updateMode).observe(wrap);
+    		} else {
+    			window.addEventListener('resize', updateMode);
+    		}
+    	})();
     </script>
 @endsection

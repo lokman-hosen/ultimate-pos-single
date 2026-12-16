@@ -1,0 +1,425 @@
+/*
+ * Responsive layout for the direct-sell "Add Sale" / "Add Draft" / "Add Quotation" screen
+ * (resources/views/sell/create.blade.php).
+ *
+ * This file is linked ONLY from sell/create.blade.php. In-page rules are additionally
+ * scoped to .sell-create-responsive (the page's <section class="content">). Rules for
+ * elements that plugins append to <body> (Select2 dropdowns, jQuery UI autocomplete,
+ * modals) are unscoped, but still only apply on this page because the file only loads here.
+ *
+ * Breakpoints follow Bootstrap 3 (used by the layout): xs <768, sm 768-991, md 992-1199, lg >=1200.
+ *
+ * Product table has two modes:
+ *   - table mode: compact fixed columns + fluid Product column (no inner horizontal scroll)
+ *   - card mode:  .dst-cards added by the inline script in create.blade.php when the
+ *                 container is narrower than the table needs. Each row becomes a card.
+ * The column widths below are read by that script (via the CSS variables) to decide the mode.
+ */
+
+.sell-create-responsive {
+    --dst-w-num: 34px;
+    --dst-w-qty: 124px;
+    --dst-w-staff: 130px;
+    --dst-w-price: 96px;
+    --dst-w-discount: 104px;
+    --dst-w-tax: 92px;
+    --dst-w-price-inc-tax: 100px;
+    --dst-w-warranty: 120px;
+    --dst-w-subtotal: 96px;
+    --dst-w-remove: 50px;
+    --dst-w-product-min: 170px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Product table - table mode (compact, fits container)                */
+/* ------------------------------------------------------------------ */
+.sell-create-responsive .direct-sell-product-table {
+    min-width: 0 !important;          /* overrides the fixed min-width from direct_sell_table_styles */
+}
+.sell-create-responsive .direct-sell-product-table > thead > tr > th.dst-col-num           { width: var(--dst-w-num) !important; }
+.sell-create-responsive .direct-sell-product-table > thead > tr > th.dst-col-product       { width: auto !important; }
+.sell-create-responsive .direct-sell-product-table > thead > tr > th.dst-col-qty           { width: var(--dst-w-qty) !important; }
+.sell-create-responsive .direct-sell-product-table > thead > tr > th.dst-col-staff         { width: var(--dst-w-staff) !important; }
+.sell-create-responsive .direct-sell-product-table > thead > tr > th.dst-col-price         { width: var(--dst-w-price) !important; }
+.sell-create-responsive .direct-sell-product-table > thead > tr > th.dst-col-discount      { width: var(--dst-w-discount) !important; }
+.sell-create-responsive .direct-sell-product-table > thead > tr > th.dst-col-tax           { width: var(--dst-w-tax) !important; }
+.sell-create-responsive .direct-sell-product-table > thead > tr > th.dst-col-price-inc-tax { width: var(--dst-w-price-inc-tax) !important; }
+.sell-create-responsive .direct-sell-product-table > thead > tr > th.dst-col-warranty      { width: var(--dst-w-warranty) !important; }
+.sell-create-responsive .direct-sell-product-table > thead > tr > th.dst-col-subtotal      { width: var(--dst-w-subtotal) !important; }
+.sell-create-responsive .direct-sell-product-table > thead > tr > th.dst-col-remove        { width: var(--dst-w-remove) !important; }
+
+.sell-create-responsive .direct-sell-product-table > tbody > tr > td .form-control {
+    max-width: 100%;
+}
+.sell-create-responsive .direct-sell-product-table > tbody > tr > td .input-group.input-number > .input-group-btn > .btn {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Product table - card mode                                           */
+/* ------------------------------------------------------------------ */
+.sell-create-responsive .dst-cards {
+    overflow: visible;
+    border: 0;
+    margin-bottom: 0;
+}
+.sell-create-responsive .dst-cards .direct-sell-product-table {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    margin-bottom: 8px;
+}
+.sell-create-responsive .dst-cards .direct-sell-product-table > thead {
+    display: none;
+}
+.sell-create-responsive .dst-cards .direct-sell-product-table > tbody {
+    display: block;
+}
+.sell-create-responsive .dst-cards .direct-sell-product-table > tbody > tr {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 10px 12px;
+    position: relative;
+    padding: 12px;
+    margin: 0 0 12px;
+    background: #fff !important;       /* beat .table-striped */
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .06);
+}
+.sell-create-responsive .dst-cards .direct-sell-product-table > tbody > tr > td {
+    display: block;                    /* Bootstrap .hide (display:none !important) still wins */
+    width: auto !important;
+    min-width: 0;
+    padding: 0 !important;
+    border: 0 !important;
+    text-align: left;
+    vertical-align: top;
+}
+.sell-create-responsive .dst-cards .direct-sell-product-table > tbody > tr > td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    color: #64748b;
+}
+/* Row number: top-left badge */
+.sell-create-responsive .dst-cards .direct-sell-product-table > tbody > tr > td.serial_no {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-weight: 700;
+    color: #334155;
+}
+.sell-create-responsive .dst-cards .direct-sell-product-table > tbody > tr > td.serial_no::before,
+.sell-create-responsive .dst-cards .direct-sell-product-table > tbody > tr > td.pos-td-product::before,
+.sell-create-responsive .dst-cards .direct-sell-product-table > tbody > tr > td.pos-td-remove::before {
+    display: none !important;
+}
+/* Product: full width header of the card, leaves room for # and remove button */
+.sell-create-responsive .dst-cards .direct-sell-product-table > tbody > tr > td.pos-td-product {
+    grid-column: 1 / -1;
+    padding-left: 26px !important;
+    padding-right: 52px !important;
+}
+.sell-create-responsive .dst-cards .direct-sell-product-table > tbody > tr > td .help-block,
+.sell-create-responsive .dst-cards .direct-sell-product-table > tbody > tr > td small {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+/* Remove: top-right, 44x44 touch target */
+.sell-create-responsive .dst-cards .direct-sell-product-table > tbody > tr > td.pos-td-remove {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+}
+.sell-create-responsive .dst-cards .pos_remove_row {
+    width: 44px !important;
+    height: 44px !important;
+}
+/* Quantity: full width row with large +/- buttons */
+.sell-create-responsive .dst-cards .direct-sell-product-table > tbody > tr > td.pos-td-qty {
+    grid-column: 1 / -1;
+}
+.sell-create-responsive .dst-cards .input-group.input-number {
+    width: 100% !important;
+    max-width: 260px;
+}
+/* product_row.blade.php hides +/- below md (!tw-hidden md:!tw-table-cell); show them in cards */
+.sell-create-responsive .dst-cards .input-group.input-number > .input-group-btn {
+    display: table-cell !important;
+    width: 44px;
+}
+.sell-create-responsive .dst-cards .input-group.input-number > .input-group-btn > .btn {
+    min-width: 44px;
+    height: 44px;
+    padding: 0 !important;
+}
+.sell-create-responsive .dst-cards .input-group.input-number > .form-control.input_quantity {
+    height: 44px;
+}
+.sell-create-responsive .dst-cards .direct-sell-product-table > tbody > tr > td .form-control {
+    width: 100% !important;
+}
+.sell-create-responsive .dst-cards .direct-sell-product-table > tbody > tr > td .row_discount_type {
+    margin-top: 6px;
+}
+.sell-create-responsive .dst-cards .direct-sell-product-table > tbody > tr > td > br {
+    display: none;
+}
+/* Subtotal: full width footer line of the card */
+.sell-create-responsive .dst-cards .direct-sell-product-table > tbody > tr > td.pos-td-subtotal {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 8px !important;
+    border-top: 1px dashed #e2e8f0 !important;
+    font-weight: 700;
+    font-size: 15px;
+}
+.sell-create-responsive .dst-cards .direct-sell-product-table > tbody > tr > td.pos-td-subtotal::before {
+    margin: 0;
+}
+.sell-create-responsive .dst-cards .direct-sell-product-table > tbody > tr > td.pos-td-subtotal input[type="text"].pos_line_total {
+    width: 140px !important;
+    text-align: right;
+}
+
+/* Select2 sets a fixed px width at init; make it follow its column instead */
+.sell-create-responsive .select2-container {
+    width: 100% !important;
+    max-width: 100%;
+}
+
+/* ------------------------------------------------------------------ */
+/* Section order: product search above the product rows below md       */
+/* ------------------------------------------------------------------ */
+@media (max-width: 991px) {
+    .sell-create-responsive .sell-products-box .tw-flow-root > div > div {
+        display: flex;
+        flex-direction: column;
+    }
+    .sell-create-responsive .sell-products-box .sell-search-col {
+        order: -1;
+        width: 100%;
+        margin-left: 0;
+        float: none;
+    }
+    .sell-create-responsive .sell-products-box .tw-flow-root > div > div > .row {
+        margin-left: 0;
+        margin-right: 0;
+        width: 100%;
+        float: none;
+        padding: 0;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Form field grid                                                     */
+/* ------------------------------------------------------------------ */
+/* Tablet portrait: 2 columns, rows aligned with flex (avoids float snagging on the tall customer column) */
+@media (min-width: 768px) and (max-width: 1199px) {
+    .sell-create-responsive .sell-fields-box .tw-flow-root > div > div {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+    .sell-create-responsive .sell-fields-box .tw-flow-root > div > div > [class*="col-"] {
+        float: none;
+        margin-left: 0;
+    }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+    .sell-create-responsive .sell-location-row > [class*="col-"],
+    .sell-create-responsive .sell-fields-box .tw-flow-root > div > div > [class*="col-"] {
+        width: 50%;
+    }
+    .sell-create-responsive .sell-fields-box .tw-flow-root > div > div > .col-md-12,
+    .sell-create-responsive .sell-fields-box .tw-flow-root > div > div > .col-md-8 {
+        width: 100%;
+    }
+    .sell-create-responsive .sell-fields-box .tw-flow-root > div > div > .sell-total-col {
+        width: 100%;
+        text-align: right;
+    }
+
+    /* Payment rows: 2 columns */
+    .sell-create-responsive .payment_row > .row,
+    .sell-create-responsive .well.row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+    .sell-create-responsive .payment_row > .row > [class*="col-md-"],
+    .sell-create-responsive .well.row > [class*="col-md-"] {
+        float: none;
+        width: 50%;
+    }
+    .sell-create-responsive .payment_row > .row > .col-md-12,
+    .sell-create-responsive .payment_row > .row > .col-sm-12 {
+        width: 100%;
+    }
+}
+/* Laptop: 3 columns in the header box (other boxes are already col-md-4) */
+@media (min-width: 992px) and (max-width: 1199px) {
+    .sell-create-responsive .sell-header-box .tw-flow-root > div > div > [class*="col-"] {
+        width: 33.3333%;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Mobile                                                              */
+/* ------------------------------------------------------------------ */
+@media (max-width: 767px) {
+    /* 16px prevents iOS zoom-on-focus; 44px touch targets */
+    .sell-create-responsive input.form-control,
+    .sell-create-responsive select.form-control,
+    .sell-create-responsive textarea.form-control,
+    .sell-create-responsive .select2-container .select2-selection__rendered,
+    .select2-container--open .select2-search__field,
+    .modal input.form-control,
+    .modal select.form-control,
+    .modal textarea.form-control {
+        font-size: 16px !important;
+    }
+    .sell-create-responsive input.form-control:not([type="file"]),
+    .sell-create-responsive select.form-control {
+        height: 44px;
+    }
+    .sell-create-responsive .select2-container .select2-selection--single {
+        height: 44px;
+    }
+    .sell-create-responsive .select2-container .select2-selection--single .select2-selection__rendered {
+        line-height: 42px;
+    }
+    .sell-create-responsive .select2-container .select2-selection--single .select2-selection__arrow {
+        height: 42px;
+    }
+    .sell-create-responsive .input-group-btn > .btn {
+        min-width: 44px;
+        min-height: 44px;
+    }
+    .sell-create-responsive .table-responsive {
+        border: 0;
+    }
+    /* "Items / Total" summary line wraps instead of overflowing */
+    .sell-create-responsive .pull-right {
+        max-width: 100%;
+    }
+    .sell-create-responsive #toggle_additional_expense {
+        white-space: normal;
+        height: auto;
+        min-height: 44px;
+    }
+    .sell-create-responsive .sell-total-col {
+        text-align: right;
+        font-size: 16px;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Submit buttons: sticky bottom action bar below md                   */
+/* ------------------------------------------------------------------ */
+@media (max-width: 991px) {
+    .sell-create-responsive .sell-submit-bar {
+        position: -webkit-sticky;
+        position: sticky;
+        bottom: 0;
+        z-index: 15;
+        margin: 12px -15px 0;          /* .row gutter; section.content has 15px padding */
+        padding: 10px 15px calc(10px + env(safe-area-inset-bottom));
+        background: #fff;
+        border-top: 1px solid #e2e8f0;
+        box-shadow: 0 -4px 12px rgba(15, 23, 42, .08);
+    }
+    .sell-create-responsive .sell-submit-bar > div {
+        display: flex;
+        gap: 10px;
+        margin-top: 0 !important;
+        padding: 0;
+    }
+    .sell-create-responsive .sell-submit-bar .tw-dw-btn {
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 44px;
+        height: auto;
+        margin: 0;
+        white-space: normal;
+        line-height: 1.2;
+    }
+    /* #scrollable-container (layout) has overflow-y:auto but grows with its content, so the
+       document scrolls instead. Its overflow still makes it the sticky containing scroller,
+       which stops the bar from sticking. It never scrolls itself, so visible is equivalent. */
+    #scrollable-container {
+        overflow: visible;
+    }
+    /* keep the global scroll-to-top button clear of the sticky bar */
+    .scrolltop {
+        bottom: 80px;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Body-level widgets (only loaded on this page)                       */
+/* ------------------------------------------------------------------ */
+/* Product search results */
+.ui-autocomplete {
+    max-width: calc(100vw - 16px);
+    max-height: 60vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+.ui-autocomplete .ui-menu-item,
+.ui-autocomplete .ui-menu-item-wrapper {
+    white-space: normal;
+    word-break: break-word;
+}
+/* Select2 dropdown panels never wider than the screen */
+.select2-container--open .select2-dropdown {
+    max-width: calc(100vw - 16px);
+}
+.select2-results__option {
+    word-break: break-word;
+}
+@media (max-width: 767px) {
+    /* jQuery UI sizes the menu to its widest item and anchors it to the input's left edge,
+       which pushes it off-screen; pin it full width instead (top stays as computed). */
+    .ui-autocomplete {
+        left: 8px !important;
+        width: calc(100vw - 16px) !important;
+        max-width: none;
+    }
+}
+/* Date pickers stay inside the viewport */
+.sell-create-responsive .bootstrap-datetimepicker-widget.dropdown-menu {
+    max-width: calc(100vw - 24px);
+}
+@media (max-width: 767px) {
+    .sell-create-responsive .bootstrap-datetimepicker-widget.dropdown-menu {
+        left: 0 !important;
+        right: auto !important;
+        width: min(280px, calc(100vw - 24px));
+    }
+    .sell-create-responsive .bootstrap-datetimepicker-widget td,
+    .sell-create-responsive .bootstrap-datetimepicker-widget th {
+        height: 36px;
+    }
+    /* Modals fit the screen; Bootstrap's .modal already scrolls internally */
+    .modal-dialog {
+        width: auto;
+        max-width: calc(100vw - 16px);
+        margin: 8px auto;
+    }
+    .modal .modal-footer .btn,
+    .modal .modal-footer .tw-dw-btn {
+        min-height: 44px;
+    }
+}

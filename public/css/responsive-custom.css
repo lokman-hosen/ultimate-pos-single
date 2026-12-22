@@ -1,0 +1,487 @@
+/* ==========================================================================
+   responsive-custom.css
+   Global mobile / tablet presentation fixes for Ultimate POS.
+
+   - Loaded LAST in layouts/app.blade.php (and auth layouts) so it wins over
+     app.css / vendor.css without touching those files.
+   - Presentation only: no selector here is used to drive behaviour, and no
+     id / class / data-* attribute was renamed to make these rules work.
+   - Every rule sits inside a max-width media query (Bootstrap 3 breakpoints:
+     xs < 768, sm 768-991, md 992-1199, lg >= 1200), so desktop (>= 1200px)
+     renders exactly as before.
+   - Print is never affected: all blocks are `@media screen and (...)`.
+   - RTL: horizontal offsets use logical properties (inset-inline-*,
+     margin-inline-*, padding-inline-*) or are mirrored under [dir="rtl"].
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. Tablet and below (< 992px)
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 991.98px) {
+
+    /* Images / media never wider than their column. */
+    .content img,
+    .modal-body img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* ---- Tables: scroll inside their own container, never the page ---- */
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border: 0;
+    }
+    /* Wrapper for wide tables on pages that are also printed: scrolls on
+       small screens only (print and desktop are untouched). */
+    .rc-scroll-x {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .rc-scroll-x > table {
+        min-width: 480px;
+    }
+    /* DataTables builds its own wrapper; make it the horizontal scroller. */
+    .dataTables_wrapper {
+        width: 100%;
+        max-width: 100%;
+    }
+    .dataTables_wrapper .dataTables_scroll,
+    .dataTables_wrapper .dataTables_scrollBody {
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* ---- Tooltips / popovers stay on-screen ---- */
+    .popover {
+        max-width: calc(100vw - 20px);
+    }
+    .tooltip-inner {
+        max-width: calc(100vw - 40px);
+        white-space: normal;
+    }
+
+    /* ---- Select2: fill its container, dropdown never wider than viewport ---- */
+    .select2-container {
+        max-width: 100%;
+    }
+    .form-group .select2-container,
+    .input-group .select2-container {
+        width: 100% !important;
+    }
+    .select2-container--open .select2-dropdown {
+        max-width: calc(100vw - 16px);
+    }
+    .select2-results__option {
+        white-space: normal;
+        word-break: break-word;
+    }
+
+    /* ---- Date pickers ---- */
+    .daterangepicker {
+        max-width: calc(100vw - 16px);
+    }
+    .bootstrap-datetimepicker-widget.dropdown-menu {
+        max-width: calc(100vw - 16px);
+    }
+}
+
+
+/* --------------------------------------------------------------------------
+   2. Phones (< 768px)
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 767.98px) {
+
+    /* ---- Page shell ---- */
+    .content-header h1 {
+        font-size: 20px;
+        line-height: 1.3;
+        word-break: break-word;
+    }
+    .content-header h1 small {
+        display: inline-block;
+        font-size: 13px;
+    }
+    /* Room at the bottom so the fixed "scroll to top" button never sits on
+       top of a page's last Save button. */
+    #scrollable-container > .tw-mt-auto,
+    #scrollable-container > footer {
+        padding-bottom: 56px;
+    }
+
+    /* ---- Boxes / widgets ---- */
+    .box-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+    }
+    .box-header > .box-title {
+        flex: 1 1 auto;
+        min-width: 0;
+        word-break: break-word;
+    }
+    .box-header > .box-tools {
+        position: static !important;
+        float: none !important;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-inline-start: auto;
+    }
+    .box-header > .box-tools .btn,
+    .box-header > .box-tools .tw-dw-btn {
+        margin: 0;
+    }
+    .box-body {
+        padding: 8px;
+    }
+
+    /* Button groups (e.g. product form submit buttons) wrap instead of
+       overflowing or overlapping. */
+    .btn-group:has(> .tw-dw-btn) {
+        display: inline-flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        max-width: 100%;
+    }
+    .btn-group:has(> .tw-dw-btn) > .tw-dw-btn {
+        float: none;
+        margin: 0 !important;
+        border-radius: 8px !important;
+        height: auto;
+        min-height: 44px;
+        white-space: normal;
+    }
+
+    /* ---- DataTables controls: stack and wrap neatly ---- */
+    .dataTables_wrapper .dataTables_length,
+    .dataTables_wrapper .dataTables_filter,
+    .dataTables_wrapper .dataTables_info,
+    .dataTables_wrapper .dataTables_paginate,
+    .dataTables_wrapper .dt-buttons {
+        float: none !important;
+        text-align: center !important;
+        width: 100%;
+    }
+    .dataTables_wrapper .dt-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px;
+        margin-bottom: 6px;
+    }
+    .dataTables_wrapper .dt-buttons .btn,
+    .dataTables_wrapper .dt-buttons .dt-button {
+        float: none;
+        margin: 0 !important;
+    }
+    .dataTables_wrapper .dataTables_filter input {
+        width: 100% !important;
+        max-width: 240px;
+        margin-inline-start: 0 !important;
+    }
+    .dataTables_wrapper .dataTables_paginate .pagination {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin: 6px 0;
+    }
+    .dataTables_wrapper .dataTables_paginate .pagination > li > a,
+    .dataTables_wrapper .dataTables_paginate .pagination > li > span {
+        min-width: 36px;
+        min-height: 36px;
+        line-height: 22px;
+    }
+
+    /* Row "Actions" dropdowns: make the menu readable and inside the screen. */
+    table .dropdown-menu {
+        max-width: calc(100vw - 32px);
+    }
+    table .dropdown-menu > li > a {
+        white-space: normal;
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    /* ---- Forms ---- */
+    .form-horizontal .control-label {
+        text-align: start;
+        padding-top: 0;
+        margin-bottom: 4px;
+    }
+    .input-group {
+        width: 100%;
+    }
+    .input-group .form-control {
+        min-width: 0;
+    }
+    /* Inline forms stack */
+    .form-inline .form-group,
+    .form-inline .form-control {
+        display: block;
+        width: 100%;
+        margin-bottom: 8px;
+    }
+    /* Labels with long text wrap rather than push the input out. */
+    label {
+        max-width: 100%;
+        white-space: normal;
+        word-break: break-word;
+    }
+
+    /* ---- Modals: near full width, nothing cut off ---- */
+    .modal-dialog,
+    .modal-dialog.modal-lg,
+    .modal-dialog.modal-xl {
+        width: auto !important;
+        max-width: none !important;
+        margin: 8px !important;
+    }
+    .modal-content {
+        border-radius: 10px;
+    }
+    .modal-header .modal-title {
+        word-break: break-word;
+        padding-inline-end: 24px;
+    }
+    .modal-body {
+        padding: 12px;
+    }
+    .modal-footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 6px;
+        padding: 10px 12px;
+    }
+    .modal-footer .btn,
+    .modal-footer .tw-dw-btn {
+        margin: 0 !important;
+        min-height: 40px;
+    }
+    .modal-footer .btn + .btn {
+        margin-inline-start: 0 !important;
+    }
+
+    /* ---- Nav tabs (settings, contact view, product view, ...) scroll ---- */
+    .nav-tabs-custom > .nav-tabs,
+    .nav.nav-tabs {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+    }
+    .nav-tabs-custom > .nav-tabs > li,
+    .nav.nav-tabs > li {
+        float: none;
+        flex: 0 0 auto;
+    }
+    .nav-tabs-custom > .nav-tabs > li > a,
+    .nav.nav-tabs > li > a {
+        white-space: nowrap;
+    }
+    /* AdminLTE puts a pull-right header item in nav-tabs-custom; keep it in flow */
+    .nav-tabs-custom > .nav-tabs > li.pull-right {
+        float: none;
+    }
+
+    /* ---- Daterangepicker: single column, centred, fully on-screen ---- */
+    .daterangepicker {
+        left: 8px !important;
+        right: 8px !important;
+        width: auto !important;
+    }
+    .daterangepicker::before,
+    .daterangepicker::after {
+        display: none !important;
+    }
+    .daterangepicker .ranges,
+    .daterangepicker .drp-calendar,
+    .daterangepicker .calendar {
+        float: none !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+    }
+    .daterangepicker .ranges ul {
+        width: 100% !important;
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .daterangepicker .ranges li {
+        flex: 1 1 45%;
+        text-align: center;
+    }
+    .daterangepicker .calendar-table table {
+        width: 100%;
+    }
+    .daterangepicker .drp-buttons {
+        text-align: center;
+    }
+
+    /* ---- Touch targets ---- */
+    .pagination > li > a,
+    .pagination > li > span {
+        min-width: 36px;
+        text-align: center;
+    }
+    .icheckbox_square-blue,
+    .iradio_square-blue {
+        margin-inline-end: 4px;
+    }
+}
+
+
+/* --------------------------------------------------------------------------
+   3. Small phones (< 360px)
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 359.98px) {
+    .content-header h1 {
+        font-size: 18px;
+    }
+    .box-header > .box-tools .tw-dw-btn {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+    .modal-dialog,
+    .modal-dialog.modal-lg {
+        margin: 4px !important;
+    }
+}
+
+
+/* --------------------------------------------------------------------------
+   4. Utilities (new, presentation-only class names, prefixed `rc-`)
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 767.98px) {
+    /* A table used for *layout* (options / form fields in cells): on phones
+       its cells flow two-per-row instead of squeezing into narrow columns. */
+    table.rc-stack-xs,
+    table.rc-stack-xs > tbody,
+    table.rc-stack-xs > thead {
+        display: block;
+        width: 100%;
+    }
+    table.rc-stack-xs > tbody > tr,
+    table.rc-stack-xs > thead > tr,
+    table.rc-stack-xs > tr {
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%;
+    }
+    table.rc-stack-xs > tbody > tr > td,
+    table.rc-stack-xs > tbody > tr > th,
+    table.rc-stack-xs > thead > tr > th,
+    table.rc-stack-xs > tr > td {
+        display: block;
+        flex: 1 1 50%;
+        min-width: 50%;
+        width: auto !important;
+    }
+    /* A grid column that should take the full width on phones only
+       (screen only, so printed reports keep their original columns). */
+    .rc-col-stack-xs {
+        float: none !important;
+        width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    table.rc-stack-xs .input-group {
+        display: flex;
+    }
+    table.rc-stack-xs .input-group .form-control {
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+    }
+    table.rc-stack-xs .input-group .input-group-addon {
+        flex: 0 0 auto;
+        width: auto;
+        display: flex;
+        align-items: center;
+        white-space: nowrap;
+    }
+}
+
+
+/* --------------------------------------------------------------------------
+   4b. Business Settings (pos-tab-menu): vertical menu -> horizontal strip
+       on tablets and phones, content full width below it.
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 991.98px) {
+    div.pos-tab-menu {
+        float: none;
+        width: 100%;
+        margin-bottom: 8px;
+    }
+    div.pos-tab-menu div.list-group {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        gap: 4px;
+        padding-bottom: 4px;
+    }
+    div.pos-tab-menu div.list-group > a {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        border-radius: 8px !important;
+        padding: 10px 14px;
+        margin-bottom: 0;
+    }
+    div.pos-tab-menu div.list-group > a.active:after {
+        display: none;
+    }
+    div.pos-tab-menu + div.pos-tab,
+    div.pos-tab {
+        float: none;
+        width: 100%;
+    }
+    div.pos-tab-content {
+        padding-left: 8px;
+        padding-right: 8px;
+        padding-top: 12px;
+    }
+}
+
+
+/* --------------------------------------------------------------------------
+   5. Page-specific fixes (phones)
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 767.98px) {
+
+    /* Tailwind list wrappers (discount list, dashboard tables, kitchen):
+       `inline-block min-w-full` grows to the table width, which pushes the
+       DataTables length / search / buttons off-screen. As a block, the
+       wrapper stays viewport-wide and only the table scrolls. */
+    .tw-overflow-x-auto > .tw-inline-block.tw-min-w-full {
+        display: block;
+    }
+
+    /* Add / Edit Purchase: give the supplier address a little room before
+       the next stacked field (Reference No). */
+    #supplier_address_div {
+        margin-bottom: 12px;
+    }
+
+    /* Add / Edit Purchase: discount + tax rows are a 4-column layout table
+       (scoped to table.table so the totals table above is not affected). */
+    table.table > tbody > tr.add_without_price_hide {
+        display: block;
+        border-top: 1px solid #f4f4f4;
+    }
+    table.table > tbody > tr.add_without_price_hide > td {
+        display: block;
+        width: 100% !important;
+        border-top: 0 !important;
+        padding-top: 2px;
+        padding-bottom: 2px;
+    }
+}

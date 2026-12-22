@@ -32,6 +32,7 @@
 
 		<div class="row">
 			<div class="col-sm-10 col-sm-offset-2">
+				<div class="table-responsive">
 				<table class="table table-bordered table-striped table-condensed" id="product_table">
 					<thead>
 						<tr>
@@ -51,6 +52,7 @@
 						@include('labels.partials.show_table_rows', ['index' => 0])
 					</tbody>
 				</table>
+				</div>
 			</div>
 		</div>
 	@endcomponent
@@ -58,7 +60,7 @@
 	@component('components.widget', ['class' => 'box-primary', 'title' => __( 'barcode.info_in_labels' )])
 		<div class="row">
 			<div class="col-md-12">
-				<table class="table table-bordered">
+				<table class="table table-bordered rc-stack-xs">
 					<tr>
 						<td>
 							<div class="checkbox">

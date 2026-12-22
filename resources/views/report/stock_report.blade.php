@@ -65,7 +65,7 @@
     <div class="row">
         <div class="col-md-12">
             @component('components.widget', ['class' => 'box-solid'])
-            <table class="table no-border">
+            <table class="table no-border rc-stack-xs">
                 <tr>
                     <td>@lang('report.closing_stock') (@lang('lang_v1.by_purchase_price'))</td>
                     <td>@lang('report.closing_stock') (@lang('lang_v1.by_sale_price'))</td>

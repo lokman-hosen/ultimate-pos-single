@@ -94,7 +94,7 @@
       </div>
     </div>
     <div class="row">
-      <div class="col-sm-6 col-sm-offset-6 col-xs-6 col-xs-offset-6">
+      <div class="col-sm-6 col-sm-offset-6 col-xs-6 col-xs-offset-6 rc-col-stack-xs">
         <table class="table">
           <tr>
             <th>@lang('purchase.net_total_amount'): </th>

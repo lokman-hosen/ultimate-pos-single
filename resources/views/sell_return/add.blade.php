@@ -56,6 +56,7 @@
 					</div>
 				</div>
 				<div class="col-sm-12">
+					<div class="table-responsive">
 					<table class="table bg-gray" id="sell_return_table">
 						<thead>
 							<tr class="bg-green">
@@ -114,6 +115,7 @@
 							@endforeach
 						</tbody>
 					</table>
+					</div>
 				</div>
 			</div>
 			<div class="row">

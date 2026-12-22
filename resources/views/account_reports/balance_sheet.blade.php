@@ -38,6 +38,7 @@
             <h3 class="box-title">{{session()->get('business.name')}} - @lang( 'account.balance_sheet') - <span id="hidden_date">{{@format_date('now')}}</span></h3>
         </div>
         <div class="box-body">
+            <div class="rc-scroll-x">
             <table class="table table-border-center no-border table-pl-12">
                 <thead>
                     <tr class="bg-gray">
@@ -131,6 +132,7 @@
                     </tr>
                 </tfoot>
             </table>
+            </div>
         </div>
         <div class="box-footer">
             <button type="button" class="tw-dw-btn tw-dw-btn-primary tw-text-white no-print pull-right"onclick="window.print()">

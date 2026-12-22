@@ -17,6 +17,8 @@
 
     @include('layouts.partials.extracss_auth')
 
+    {{-- Global responsive fixes: loaded last (presentation only) --}}
+    <link rel="stylesheet" href="{{ asset('css/responsive-custom.css?v=' . $asset_v) }}">
 </head>
 
 <body class="hold-transition" style="height: auto;">

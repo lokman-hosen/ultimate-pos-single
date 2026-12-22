@@ -39,7 +39,7 @@
     </div>
     <br>
     <div class="row">
-        <div class="col-xs-6">
+        <div class="col-xs-6 rc-col-stack-xs">
             @component('components.widget', ['title' => __('purchase.purchases')])
                 <table class="table table-striped">
                     <tr>
@@ -78,7 +78,7 @@
             @endcomponent
         </div>
 
-        <div class="col-xs-6">
+        <div class="col-xs-6 rc-col-stack-xs">
             @component('components.widget', ['title' => __('sale.sells')])
                 <table class="table table-striped">
                     <tr>

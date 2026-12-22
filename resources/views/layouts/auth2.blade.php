@@ -40,6 +40,8 @@
             scroll-behavior: smooth;
         }
     </style>
+    {{-- Global responsive fixes: loaded last (presentation only) --}}
+    <link rel="stylesheet" href="{{ asset('css/responsive-custom.css?v=' . $asset_v) }}">
 </head>
 
 <body class="pace-done" data-new-gr-c-s-check-loaded="14.1172.0" data-gr-ext-installed="" cz-shortcut-listen="true">

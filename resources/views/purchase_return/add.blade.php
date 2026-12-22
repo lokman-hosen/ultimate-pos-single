@@ -40,6 +40,7 @@
 			<div class="clearfix"></div>
 			<hr>
 			<div class="col-sm-12">
+				<div class="table-responsive">
 				<table class="table bg-gray" id="purchase_return_table">
 		          	<thead>
 			            <tr class="bg-green">
@@ -112,6 +113,7 @@
 			          	@endforeach
 		          	</tbody>
 		        </table>
+				</div>
 			</div>
 		</div>
 		<div class="row add_without_price_hide">

@@ -62,6 +62,7 @@
                 <strong>@lang('lang_v1.instruction_line1')</strong><br>
                     @lang('lang_v1.instruction_line2')
                     <br><br>
+                <div class="rc-scroll-x rc-scroll-fit">
                 <table class="table table-striped">
                     <tr>
                         <th>@lang('lang_v1.col_no')</th>
@@ -278,6 +279,7 @@
                     </tr>
 
                 </table>
+                </div>
             @endcomponent
         </div>
     </div>

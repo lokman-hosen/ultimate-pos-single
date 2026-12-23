@@ -60,6 +60,7 @@
             @component('components.widget', ['class' => 'box-primary', 'title' => __('lang_v1.instructions')])
             <strong>@lang('lang_v1.instruction_line1')</strong><br>@lang('lang_v1.instruction_line2')
             <br><br>
+            <div class="rc-scroll-x rc-scroll-fit">
             <table class="table table-striped">
                 <tr>
                     <th>@lang('lang_v1.col_no')</th>
@@ -98,6 +99,7 @@
                     <td>{!! __('lang_v1.expiry_date_in_business_date_format') !!} <br/> <b>{{$date_format}}</b>, @lang('lang_v1.type'): <b>text</b>, @lang('lang_v1.example'): <b>{{@format_date('today')}}</b></td>
                 </tr>
             </table>
+            </div>
         @endcomponent
         </div>
     </div>

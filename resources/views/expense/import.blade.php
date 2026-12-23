@@ -60,6 +60,7 @@
         <div class="col-sm-12">
             @component('components.widget', ['class' => 'box-primary', 'title' => __('lang_v1.instructions')])
                 
+                <div class="rc-scroll-x rc-scroll-fit">
                 <table class="table table-striped">
                     <tr>
                         <th>@lang('lang_v1.col_no')</th>
@@ -158,6 +159,7 @@
                     </tr>
 
                 </table>
+                </div>
             @endcomponent
         </div>
     </div>

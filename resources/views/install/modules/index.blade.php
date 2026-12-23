@@ -57,6 +57,7 @@
     </div>
     <div class="col-md-12">
     @component('components.widget')
+        <div class="rc-scroll-x rc-scroll-fit">
         <table class="table">
             <tr class="success">
                 <th class="col-md-1">#</th>
@@ -176,6 +177,7 @@
                 @endif
             @endforeach
         </table>
+        </div>
         @endcomponent()
     </div>
 </div>

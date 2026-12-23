@@ -1,4 +1,5 @@
 @if(!empty($activities))
+<div class="rc-scroll-x">
 <table class="table table-condensed">
     <tr>
         <th>@lang('lang_v1.date')</th>
@@ -59,4 +60,5 @@
         </tr>
     @endforelse
 </table>
+</div>
 @endif

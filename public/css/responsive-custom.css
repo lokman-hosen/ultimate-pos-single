@@ -44,6 +44,15 @@
     .rc-scroll-x > table {
         min-width: 480px;
     }
+    /* Variant for tables that nearly fit: scroll only when really needed. */
+    .rc-scroll-x.rc-scroll-fit > table {
+        min-width: 0;
+    }
+    /* Contact ledger (markup is shared with the PDF, so CSS only). */
+    #contact_ledger_div {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
     /* DataTables builds its own wrapper; make it the horizontal scroller. */
     .dataTables_wrapper {
         width: 100%;
@@ -51,6 +60,13 @@
     }
     .dataTables_wrapper .dataTables_scroll,
     .dataTables_wrapper .dataTables_scrollBody {
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* DataTables started without scrollX (e.g. Tax report) has no scroller
+       of its own, so the whole page used to scroll sideways. */
+    .dataTables_wrapper:not(:has(.dataTables_scroll)) {
+        overflow-x: auto;
         -webkit-overflow-scrolling: touch;
     }
 
@@ -79,12 +95,47 @@
         word-break: break-word;
     }
 
+    /* Purchase edit: the per-line tax select collapses to its arrow only.
+       The table already scrolls, so give it a tappable, readable width. */
+    td > .input-group > select.purchase_line_tax_id {
+        min-width: 90px;
+    }
+
+    /* Product form price / variation tables: they scroll sideways already, so
+       keep the price inputs wide enough to read and tap. */
+    .table-responsive .add-product-price-table input.form-control,
+    .table-responsive .add-product-price-table select.form-control {
+        min-width: 80px;
+    }
+    .table-responsive .add-product-price-table td:has(> .col-sm-6),
+    .table-responsive .add-product-price-table td:has(> .width-50) {
+        min-width: 240px;
+    }
+
     /* ---- Date pickers ---- */
     .daterangepicker {
         max-width: calc(100vw - 16px);
     }
     .bootstrap-datetimepicker-widget.dropdown-menu {
         max-width: calc(100vw - 16px);
+    }
+}
+
+
+/* --------------------------------------------------------------------------
+   1b. Tablet and small laptop with the sidebar open (768px - 1199px)
+   -------------------------------------------------------------------------- */
+@media screen and (min-width: 768px) and (max-width: 1199.98px) {
+    /* "Add new product" link beside the search box (purchase / sell forms):
+       wrap inside its narrow column instead of widening the page. */
+    .col-sm-2 > .form-group > .btn-link.btn-modal {
+        max-width: 100%;
+        white-space: normal;
+        text-align: start;
+    }
+    /* List search box: a few px wider than its column on tablets. */
+    .dataTables_wrapper .dataTables_filter input {
+        max-width: 160px;
     }
 }
 
@@ -345,6 +396,21 @@
     .content-header h1 {
         font-size: 18px;
     }
+    /* Select2 with icon + button (e.g. customer on Edit Sale): share the row
+       instead of pushing the button out of the screen. */
+    .input-group:has(> .select2-container) {
+        display: flex;
+    }
+    .input-group:has(> .select2-container) > .select2-container {
+        flex: 1 1 0;
+        min-width: 0;
+        width: auto !important;
+    }
+    .input-group:has(> .select2-container) > .input-group-addon,
+    .input-group:has(> .select2-container) > .input-group-btn {
+        flex: 0 0 auto;
+        width: auto;
+    }
     .box-header > .box-tools .tw-dw-btn {
         padding-left: 10px;
         padding-right: 10px;
@@ -463,6 +529,17 @@
        wrapper stays viewport-wide and only the table scrolls. */
     .tw-overflow-x-auto > .tw-inline-block.tw-min-w-full {
         display: block;
+    }
+
+    /* Edit Sale: payment rows sit in a wrapper without column padding, so the
+       row's negative margins stuck out of the box by 7px. */
+    #payment_rows_div.payment_row > .row {
+        margin-inline: 0;
+    }
+
+    /* TinyMCE: the editor frame keeps a 300px default on 320px screens. */
+    .tox .tox-edit-area__iframe {
+        max-width: 100%;
     }
 
     /* Add / Edit Purchase: give the supplier address a little room before

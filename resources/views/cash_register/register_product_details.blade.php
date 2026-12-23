@@ -2,6 +2,7 @@
   <div class="col-md-12">
     <hr>
     <h3>@lang('lang_v1.product_sold_details_register')</h3>
+    <div class="rc-scroll-x">
     <table class="table table-condensed">
       <tr>
         <th>#</th>
@@ -91,12 +92,14 @@
       </tr>
 
     </table>
+    </div>
   </div>
 </div>
 <div class="row">
   <div class="col-md-12">
     <hr>
     <h3>@lang('lang_v1.product_sold_details_register') (@lang('lang_v1.by_brand'))</h3>
+    <div class="rc-scroll-x">
     <table class="table table-condensed">
       <tr>
         <th>#</th>
@@ -178,6 +181,7 @@
       </tr>
 
     </table>
+    </div>
   </div>
 </div>
 
@@ -186,6 +190,7 @@
     <div class="col-md-12">
       <hr>
       <h3>@lang('lang_v1.types_of_service_details')</h3>
+      <div class="rc-scroll-x">
       <table class="table">
         <tr>
           <th>#</th>
@@ -229,6 +234,7 @@
         </tr>
 
       </table>
+      </div>
     </div>
   </div>
 @endif

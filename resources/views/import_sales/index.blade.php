@@ -56,6 +56,7 @@
     <div class="row">
         <div class="col-md-12">
             @component('components.widget', ['title' => __('lang_v1.instructions')])
+            <div class="rc-scroll-x rc-scroll-fit">
             <table class="table table-condensed">
                 <tr>
                     <td>1.</td>
@@ -91,12 +92,14 @@
                     </td>
                 </tr>
             </table>
+            </div>
             @endcomponent
         </div>
     </div>
     <div class="row">
         <div class="col-md-12">
             @component('components.widget', ['title' => __('lang_v1.imports')])
+            <div class="rc-scroll-x rc-scroll-fit">
             <table class="table table-striped">
                 <thead>
                     <tr>
@@ -128,6 +131,7 @@
                     @endforeach
                 </tbody>
             </table>
+            </div>
             @endcomponent
         </div>
     </div>

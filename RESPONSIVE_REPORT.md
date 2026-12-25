@@ -1,7 +1,7 @@
 # Responsive report
 
 Branch `ui/mobile-responsive`. Presentation only: CSS plus wrapper `div`s and classes in Blade.
-No JS, routes, text or receipt templates were changed; one small view bug was fixed (see below). Per-view status is in RESPONSIVE_CHECKLIST.md.
+No JS, routes, text or receipt templates were changed; two small view bugs were fixed (see below). Per-view status is in RESPONSIVE_CHECKLIST.md.
 
 ## How it was checked
 
@@ -10,7 +10,7 @@ No JS, routes, text or receipt templates were changed; one small view bug was fi
 - POS at 667x375 and 844x390 (landscape).
 - About 55 modals opened at 375px, plus the modals embedded in 21 pages.
 - Date range picker, Select2 and the row Actions menu opened at 375px.
-- Browser: Chrome with resized frames. Not tested: real phones, Safari/iOS, RTL.
+- Browser: Chrome with resized frames. Not tested: real phones, Safari/iOS.
 
 ## Fixed in the last round
 
@@ -25,20 +25,40 @@ No JS, routes, text or receipt templates were changed; one small view bug was fi
 | Edit sale | Payment row stuck out; customer "+" button off-screen at 320px | Margins and flex row |
 | Import pages, Modules, contact ledger, product description editor | Too wide at 320px | Scroll wrapper / max width |
 
+## Final round (2026-12-25)
+
+All views left open in the checklist were checked, plus RTL and all 80 sidebar links again at 320px.
+Views hidden by settings or missing data were rendered with sample data on a temporary server outside the repo.
+
+| Where | Problem | Fix |
+|---|---|---|
+| Header notifications | Panel cut off by 88px at 320px | Fixed panel that fits the screen |
+| Bulk edit products | Page up to 356px too wide | Scroll wrapper |
+| Import sales preview | Page up to 271px too wide | Scroller is now positioned, so hidden selects stay inside |
+| Customer display | 29px too wide at 320px, totals squeezed | Full-width columns, totals two per row |
+| Opening stock (page and modal) | Inputs 22-50px wide | 90-140px minimum |
+| Stock transfer/adjustment, purchase return | Quantity and price fields under 60px | 80px minimum |
+| Balance sheet, trial balance | Date field 56px wide | Full width on phones |
+| RTL header menus and dashboard filter | Partly off-screen | Mirrored anchors; filter shrinks |
+
 ## Existing bugs found
 
-1. **Payment popups returned a 500 error: fixed** (the one non-presentational change, approved separately).
+1. **Payment popups returned a 500 error: fixed** (approved separately).
    Add payment, edit payment and pay contact due failed when cash denomination was on for "all screens" with no
    payment methods selected. `payment_row`, `edit_payment_row` and `pay_supplier_due_modal` in
    `resources/views/transaction_payment/` now use the variable that already defaults to an empty list.
 
+2. **Suspended Sales popup returned a 500 error once there was a suspended sale: fixed** (approved separately).
+   Two links in `sale_pos/partials/suspended_sales_modal.blade.php` pointed to `edit-pos-payment` without its `id`.
+
 Not fixed:
 
-2. `php artisan route:list` fails: `routes/web.php:135` refers to a `PaymentAccountController` that does not exist.
-3. `php artisan view:cache` fails: the `custom_views` directory does not exist.
+3. `php artisan route:list` fails: `routes/web.php:135` refers to a `PaymentAccountController` that does not exist.
+4. `php artisan view:cache` fails: the `custom_views` directory does not exist.
 
 ## Known limits
 
 - Edit sale does not use the card layout that Add sale has on phones; that needs the page's JavaScript.
 - While an Actions menu is open on a table with fewer than 4 rows, the app's own JS lets the table spill out so the menu is not cut off.
+- RTL on desktop: the profile and notifications menus open partly off-screen; left alone because desktop must not change.
 - `Modules/` is not on disk, so no module pages were covered.

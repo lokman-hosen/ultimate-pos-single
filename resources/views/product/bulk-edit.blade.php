@@ -23,6 +23,7 @@
 			'method' => 'post', 'id' => 'bulk_edit_products_form' ]) !!}
 	<div class="row">
 		<div class="col-md-12">
+			<div class="rc-scroll-x">
 			<table class="table text-center table-bordered" id="product_table">
 				<thead id="product_table_head">
 					<tr class="bg-gray">
@@ -38,6 +39,7 @@
 					@include('product.partials.bulk_edit_product_row')
 				@endforeach
 			</table>
+			</div>
 		</div>
 	</div>
 	<div class="row">

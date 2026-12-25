@@ -20,7 +20,7 @@
                     {!! Form::select('bal_sheet_location_id', $business_locations, null, ['class' => 'form-control select2', 'style' => 'width:100%']); !!}
                 </div>
             </div>
-            <div class="col-sm-3 col-xs-6">
+            <div class="col-sm-3 col-xs-6 rc-col-stack-xs">
                     <label for="end_date">@lang('messages.filter_by_date'):</label>
                     <div class="input-group">
                         <span class="input-group-addon">

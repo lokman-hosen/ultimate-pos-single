@@ -11,7 +11,7 @@
                     {!! $pos_settings['display_screen_heading'] !!}
                 </div>
 
-                <div class="row pos_sell tw-flex lg:tw-flex-row md:tw-flex-col sm:tw-flex-col tw-flex-col tw-items-start md:tw-gap-4">
+                <div class="row pos_sell rc-customer-display tw-flex lg:tw-flex-row md:tw-flex-col sm:tw-flex-col tw-flex-col tw-items-start md:tw-gap-4">
 
                     <div class="tw-px-3 lg:tw-px-0 lg:tw-pr-0 lg:tw-w-[60%] ">
 
@@ -67,7 +67,7 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <table class="table table-condensed">
+                                        <table class="table table-condensed rc-stack-xs">
                                             <tr>
                                                 <td>
                                                     <b

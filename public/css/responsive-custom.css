@@ -44,6 +44,16 @@
     .rc-scroll-x > table {
         min-width: 480px;
     }
+    /* Select2 keeps the original <select> absolutely positioned; without a
+       positioned scroller it escapes the clipping and widens the page. */
+    .rc-scroll-x,
+    .scroll-top-bottom {
+        position: relative;
+    }
+    /* Bulk edit products: six select columns plus a nested price table. */
+    .rc-scroll-x > #product_table {
+        min-width: 900px;
+    }
     /* Variant for tables that nearly fit: scroll only when really needed. */
     .rc-scroll-x.rc-scroll-fit > table {
         min-width: 0;
@@ -66,6 +76,26 @@
     /* DataTables started without scrollX (e.g. Tax report) has no scroller
        of its own, so the whole page used to scroll sideways. */
     .dataTables_wrapper:not(:has(.dataTables_scroll)) {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Stock transfer / adjustment / purchase return lines: the table scrolls, so keep the
+       quantity, unit and price fields wide enough to read and tap. */
+    #stock_adjustment_product_table input.form-control,
+    #stock_adjustment_product_table select.form-control,
+    #purchase_return_product_table input.form-control {
+        min-width: 80px;
+    }
+
+    /* Customer display screen: the stacked columns shrink-wrapped their
+       content and pushed past a 320px screen. */
+    .rc-customer-display > div {
+        width: 100%;
+        min-width: 0;
+    }
+    .rc-customer-display .pos_product_div {
+        clear: both;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
     }
@@ -112,6 +142,30 @@
         min-width: 240px;
     }
 
+    /* Add Opening Stock (page and modal): the table sits in a scrolling row,
+       but its inputs collapsed to 22-50px. Give them a usable width. */
+    .add_opening_stock_table input.form-control {
+        min-width: 90px;
+    }
+    .add_opening_stock_table input.os_date {
+        min-width: 140px;
+    }
+    .add_opening_stock_table textarea.form-control {
+        min-width: 140px;
+    }
+
+    /* RTL: the header quick-add (+) menu is anchored to the button's left
+       edge, which sends it off-screen; open it the other way. */
+    [dir="rtl"] details.tw-dw-dropdown > .tw-dw-dropdown-content.tw-left-0 {
+        left: auto;
+        right: 0;
+    }
+    /* ... and the profile menu, on the other side, has the mirrored problem. */
+    [dir="rtl"] details.tw-dw-dropdown > ul.tw-right-0 {
+        right: auto;
+        left: 0;
+    }
+
     /* ---- Date pickers ---- */
     .daterangepicker {
         max-width: calc(100vw - 16px);
@@ -132,6 +186,12 @@
         max-width: 100%;
         white-space: normal;
         text-align: start;
+    }
+    /* RTL: keep the notifications panel (bell is on the left) on-screen. */
+    [dir="rtl"] .notifications-menu > .dropdown-menu {
+        position: fixed !important;
+        top: 56px;
+        right: calc(100vw - 336px) !important;
     }
     /* List search box: a few px wider than its column on tablets. */
     .dataTables_wrapper .dataTables_filter input {
@@ -535,6 +595,32 @@
        row's negative margins stuck out of the box by 7px. */
     #payment_rows_div.payment_row > .row {
         margin-inline: 0;
+    }
+
+    /* Customer display: the card has a fixed 80vh height that the stacked
+       totals outgrow on phones, so let it grow with its content. */
+    .rc-customer-display > div:first-child > div {
+        height: auto !important;
+    }
+
+    /* Header notifications: a 320px panel anchored to the bell was cut off at
+       the screen edge. (Its inline `left: auto !important` stays in force.) */
+    .notifications-menu > .dropdown-menu {
+        position: fixed !important;
+        top: 56px;
+        right: 8px !important;
+        width: calc(100vw - 24px) !important;
+        max-width: none;
+        height: calc(100vh - 80px) !important;
+    }
+
+    /* Dashboard cards: the location filter beside the title kept its natural
+       width and stuck out of the card on 320px screens. */
+    .tw-flex.tw-min-w-0 > .tw-w-full {
+        min-width: 0;
+    }
+    .tw-flex.tw-min-w-0 > .tw-w-full > .select2-container {
+        width: 100% !important;
     }
 
     /* TinyMCE: the editor frame keeps a 300px default on 320px screens. */
